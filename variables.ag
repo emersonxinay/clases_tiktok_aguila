@@ -1,0 +1,26 @@
+# declarando y conociendo variables
+
+# datos estaticos
+nombre = "emerson" # texto - string
+edad = 16 # entero - integer 
+precio = 9.5 #decimal - float 
+estudias = verdadero #booleano - bool
+pi = 3.1416 #decimal 
+dato1 = "15"
+# operaciones matematicas
+sumar =  edad + dato1 
+sumar2 = nombre + edad 
+imprimir(sumar)
+imprimir("el resultado es: " + sumar2 , " " , sumar )
+# interpolación 
+imprimir(a"el resultado es: {sumar} {sumar2}   ")
+
+# datos dinamicos
+nombre1 = leer("ingrese su nombre: ") #águila detecta
+edad1 = leer("ingrese su edad: ")
+
+
+
+
+
+

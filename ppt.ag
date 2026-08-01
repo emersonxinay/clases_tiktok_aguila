@@ -1,0 +1,27 @@
+# juego de piedra papel o tijera
+
+importar mate
+
+imprimir("=== Piedra Papel o Tijera ===")
+
+opciones = ["piedra", "papel", "tijera"]
+
+# Simular random.choice
+idx = mate.piso(mate.aleatorio() * longitud(opciones))
+computadora = opciones[idx]
+
+usuario = leer("Elige piedra, papel o tijera: ")
+
+imprimir("La computadora eligió: " + computadora)
+
+si usuario == computadora {
+    imprimir("¡Empate!")
+} sino {
+    si (usuario == "piedra" y computadora == "tijera") o 
+       (usuario == "papel" y computadora == "piedra") o 
+       (usuario == "tijera" y computadora == "papel") {
+        imprimir("¡Ganaste!")
+    } sino {
+        imprimir("¡Perdiste!")
+    }
+}

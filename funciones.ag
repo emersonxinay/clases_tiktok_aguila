@@ -1,0 +1,26 @@
+# Después de almorzar con tus amigos, 
+# llega la cuenta del restaurante. 
+# Para evitar hacer el cálculo manual, 
+# crea una función llamada 
+# dividirCuenta(total, personas) que reciba 
+# el monto total de la cuenta y el número 
+# de personas. La función debe 
+# devolver cuánto debe pagar cada persona.
+
+
+funcion dividirCuenta(total, personas) {
+    retornar total/personas 
+}
+
+imprimir(dividirCuenta(250, 4))
+ 
+# ingresando datos dinamicamente 
+total_cuenta = leer("Ingrese la cuenta total: ")
+total_personas = leer("Ingrese la cantidad de personas: ")
+
+cuenta_individual = dividirCuenta(total_cuenta, total_personas )
+imprimir(a"la cuenta individual es: {cuenta_individual} ")
+
+
+# npm install -g aguila-lang 
+

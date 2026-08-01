@@ -1,0 +1,21 @@
+fn saludo_config(nombre, idioma = "español") {
+    si idioma == "español" {
+        imprimir(a"Hola  {nombre} ")
+    } sino {
+        imprimir(a"Hello {nombre} ")
+    }
+}
+funcion saludar(nombre){
+    imprimir(a"hola como esta {nombre} ?")
+}
+# invocando la función 
+saludo_config("emerson", "español" )
+saludo_config("")
+
+# ingresando datos dinamicos 
+nombre = leer("ingrese su nombre: ")
+idioma = leer("ingrese su idioma: ") 
+saludo_config(nombre, idioma)
+
+
+

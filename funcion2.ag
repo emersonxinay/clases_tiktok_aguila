@@ -1,0 +1,45 @@
+# funcion sumar(a, b) {
+#     retornar a + b
+# }
+# resultado = sumar(10, 20)
+# imprimir(resultado)
+# # invocando la función con interpolación 
+# resultado2 = sumar(60, 70, 80, 70, 50)
+# imprimir(a"la suma es: {resultado2} ")
+
+# # poniendo a prueba a Águila 
+# nombre = "emerson"
+# imprimir(nombre)
+# nombre = "juan"
+# imprimir(nombre)
+
+# numero = "20"
+# imprimir(tipo(numero))
+
+# vuelo = 5
+# mientras vuelo > 0 {
+#     imprimir(a"vuelo en  {vuelo}")
+#     # vuelo = vuelo - 1
+#     vuelo -= 1
+# }
+# imprimir("¡DESPEGUE!")
+# 
+
+# saber si una persona es mayor o menor de edad
+
+edad = leer("Ingrese su edad: ")
+si edad >= 18  y edad <= 117 {
+    imprimir("Eres mayor de edad ")
+} sino si edad >= 0 y edad < 18 {
+    imprimir("Eres menor de edad ")
+} sino {
+    imprimir("no valido - no has nacido o ya te fuiste")
+}
+
+
+
+
+
+
+
+
