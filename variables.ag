@@ -18,6 +18,9 @@ imprimir(a"el resultado es: {sumar} {sumar2}   ")
 # datos dinamicos
 nombre1 = leer("ingrese su nombre: ") #águila detecta
 edad1 = leer("ingrese su edad: ")
+# identificar que tipo de dato es 
+imprimir("nombres es: " + tipo(nombre1))
+imprimir("edad es: " + tipo(edad1))
 
 
 
