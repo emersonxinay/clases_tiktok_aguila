@@ -1,0 +1,103 @@
+# # crear un programa para dibujar trinagulos 
+# filas = leer("Ingrese el número de filas del triángulo: ")
+# para i en rango(1, filas + 1){
+#     imprimir(" " * (filas -i ) + "* " * i)
+# } 
+
+# imprimir("Rombo: ")
+# para i en rango(1, filas + 1){
+#     imprimir(" "* (filas - i) + "* "*i )
+# }
+# para i en rango(filas - 1, 0, -1){
+#     imprimir(" " * (filas -i )+ "* "* i)
+# }
+
+
+# # imprimir("ceros y x ")
+# # columnas = 8
+# # filas = 8
+# # para i en rango(filas) {
+# #     para j en rango(columnas){
+# #         si (i+j)%2 ==0 {
+# #             imprimir("X", " ")
+# #         } sino {
+# #             imprimir("O", " ")
+# #         }
+# #     }
+# # }
+# # 
+# imprimir("ceros y x ")
+# columnas = leer("ingrese culumna: ")
+# filas = leer("Ingrese filas: ")
+
+# para i en rango(filas) {
+#     linea = ""
+#     para j en rango(columnas) {
+#         si (i+j)%2 == 0 {
+#             linea = linea + "X "
+#         } sino {
+#             linea = linea + "O "
+#         }
+#     }
+#     imprimir(linea)
+# }
+
+# # piedra - papel - tijera
+
+# imprimir("Piedra, papel o tijera: ")
+
+# importar mate
+
+# imprimir("=== Piedra Papel o Tijera ===")
+
+# opciones = ["piedra", "papel", "tijera"]
+
+# # Simular random.choice
+# idx = mate.piso(mate.aleatorio() * longitud(opciones))
+# computadora = opciones[idx]
+
+# usuario = leer("Elige piedra, papel o tijera: ")
+
+# imprimir("La computadora eligió: " + computadora)
+
+# si usuario == computadora {
+#     imprimir("¡Empate!")
+# } sino {
+#     si (usuario == "piedra" y computadora == "tijera") o 
+#        (usuario == "papel" y computadora == "piedra") o 
+#        (usuario == "tijera" y computadora == "papel") {
+#         imprimir("¡Ganaste!")
+#     } sino {
+#         imprimir("¡Perdiste!")
+#     }
+# }
+
+imprimir("=== Piedra Papel o Tijera ===")
+
+var opciones = ["piedra", "papel", "tijera"]
+
+# Obtenemos el tiempo, lo multiplicamos para capturar los milisegundos
+# y sacamos el residuo al dividir entre 3 (dará 0, 1 o 2).
+var tiempo_ms = reloj() * 100000
+var idx = entero(tiempo_ms % 3)
+
+var computadora = opciones[idx]
+var usuario = leer("Elige piedra, papel o tijera: ")
+
+si usuario != "piedra" y usuario != "papel" y usuario != "tijera" {
+    imprimir("Opción inválida. Debes escribir piedra, papel o tijera.")
+} sino {
+    imprimir("La computadora eligió: " + computadora)
+    
+    si usuario == computadora {
+        imprimir("¡Empate!")
+    } sino {
+        si (usuario == "piedra" y computadora == "tijera") o 
+           (usuario == "papel" y computadora == "piedra") o 
+           (usuario == "tijera" y computadora == "papel") {
+            imprimir("¡Ganaste!")
+        } sino {
+            imprimir("¡Perdiste!")
+        }
+    }
+}

@@ -1,0 +1,38 @@
+# pre requisito para aguila instalar node.js
+# instalar aguila: npm install -g aguila-lang
+# horario de clases: martes - jueves 7pm a 9pm 
+# crear un  inicio de sesión (login) básico
+#
+# usuario = leer("Ingrese su usuario: ")
+# contraseña = texto(leer("Ingrese su contraseña: "))
+
+# imprimir(tipo(usuario))
+# imprimir(tipo(contraseña))
+# # logica  con decisiones 
+# si usuario == "admin" y  contraseña == "1234567" {
+#     imprimir(a"Ingreso exitoso, bienvenido {usuario} ")
+# } sino {
+#     imprimir("Usuario o Contraseña incorrecta")
+# } 
+
+
+mientras verdadero {
+   
+    usuario = leer("Ingrese su usuario: ")
+    contraseña = texto(leer("Ingrese su contraseña: "))
+    
+    si usuario == "admin" y  contraseña == "1234567" {
+        imprimir(a"Ingreso exitoso, bienvenido {usuario} ")
+        
+    } sino {
+        imprimir("Usuario o Contraseña incorrecta, adiós")
+        
+    }
+    opciones = leer("Desea intentar de nuevo? (si/no): ")
+    si opciones == "no" {
+        imprimir("Saliendo del programa...")
+        romper
+    } sino {
+        imprimir("Reiniciando el proceso de inicio de sesión...")
+    }
+}

@@ -1,0 +1,19 @@
+# Lenguaje Águila  - 100% en español
+# generar figura del triangulo con "*"
+filas = leer("Ingrese el número de filas del triángulo: ")
+imprimir(tipo(filas))
+imprimir("Triangulo: ")
+para emer en rango(1, filas + 1){
+    imprimir(" " * (filas -emer ) + "* " * emer)
+} 
+
+
+
+# figura del Rombo con "*"
+# imprimir("Rombo: ")
+# para i en rango(1, filas + 1){
+#     imprimir(" "* (filas - i) + "* "*i )
+# }
+# para i en rango(filas - 1, 0, -1){
+#     imprimir(" " * (filas -i )+ "* "* i)
+# }
