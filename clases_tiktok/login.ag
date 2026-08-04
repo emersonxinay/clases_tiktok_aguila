@@ -16,23 +16,48 @@
 # } 
 
 
-mientras verdadero {
+# mientras verdadero {
    
-    usuario = leer("Ingrese su usuario: ")
-    contraseña = texto(leer("Ingrese su contraseña: "))
+#     usuario = leer("Ingrese su usuario: ")
+#     contraseña = texto(leer("Ingrese su contraseña: "))
     
-    si usuario == "admin" y  contraseña == "1234567" {
-        imprimir(a"Ingreso exitoso, bienvenido {usuario} ")
+#     si usuario == "admin" y  contraseña == "1234567" {
+#         imprimir(a"Ingreso exitoso, bienvenido {usuario} ")
         
-    } sino {
-        imprimir("Usuario o Contraseña incorrecta, adiós")
+#     } sino {
+#         imprimir("Usuario o Contraseña incorrecta, adiós")
         
-    }
-    opciones = leer("Desea intentar de nuevo? (si/no): ")
-    si opciones == "no" {
-        imprimir("Saliendo del programa...")
-        romper
-    } sino {
-        imprimir("Reiniciando el proceso de inicio de sesión...")
-    }
+#     }
+#     opciones = leer("Desea intentar de nuevo? (si/no): ")
+#     si opciones == "no" {
+#         imprimir("Saliendo del programa...")
+#         romper
+#     } sino {
+#         imprimir("Reiniciando el proceso de inicio de sesión...")
+#     }
+# }
+# 
+
+imprimir(" Iniciando Sistema de Correos Masivos...\n")
+
+# Una Lista que adentro contiene múltiples Diccionarios
+base_de_datos = [
+    {"nombre": "Ana", "correo": "ana@empresa.com", "descuento": "20%"},
+    {"nombre": "Carlos", "correo": "carlos@startup.co", "descuento": "15%"},
+    {"nombre": "Sofía", "correo": "sofia@agencia.net", "descuento": "50%"}
+]
+
+# Recorremos la lista completa automáticamente
+para i en rango(longitud(base_de_datos)) {
+    
+    # Extraemos el cliente actual en esta vuelta del bucle
+    cliente = base_de_datos[i]
+    
+    imprimir("Destinatario: " + cliente["correo"])
+    imprimir("Asunto: ¡Oferta exclusiva para ti!")
+    imprimir("Cuerpo: ¡Hola " + cliente["nombre"] + "! Hoy tienes un descuento increíble del " + cliente["descuento"] + " en toda la tienda.")
+    imprimir(" Correo enviado con éxito.")
+    imprimir("--------------------------------------------------")
 }
+
+imprimir("\n ¡Campaña finalizada! Todos los correos fueron enviados.")

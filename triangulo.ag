@@ -1,4 +1,4 @@
-# Lenguaje Águila  - 100% en español
+# Lenguaje Águila  - 100% en español.  n
 # generar figura del triangulo con "*"
 filas = leer("Ingrese el número de filas del triángulo: ")
 imprimir(tipo(filas))
