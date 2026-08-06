@@ -1,0 +1,41 @@
+# Desarrollar el juego de piedra papel o tijera
+opciones = ["piedra", "papel", "tijera"]
+# ontener datos aleatorios 
+tiempo_ms = reloj()*100000
+imprimir(tiempo_ms)
+# obtener el resto  
+indice = entero(tiempo_ms%3)
+imprimir(indice)
+# lo que va elegir el computador 
+computador = opciones[indice]
+usuario = leer("Ingrese piedra, papel o tijera: ")
+
+# validar lo que ingresa el usuario
+si usuario != "piedra" y usuario != "papel" y usuario != "tijera" {
+    imprimir("Dato invalido, solo debes escribir piedra, papel o tijera")
+} sino {
+    imprimir(a"el computador eligio:  {computador} ")
+    # para que sea empate 
+    si usuario == computador {
+        imprimir("Empataron")
+    } sino {
+        # para que el humano gane 
+        si (usuario == "tijera" y computador == "papel") o (usuario == "papel" y computador == "piedra" ) o (usuario == "piedra" y computador == "tijera" ) {
+            imprimir("Ganaste humano")
+
+        } sino {
+            imprimir("Gano el computador")
+        }
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
