@@ -1,0 +1,100 @@
+# Programando en Español con águila 
+#### Problema 1
+# Una persona viajará al extranjero y 
+# necesita convertir su dinero.
+# ---Crear un programa que convierta soles 
+# peruanos a dólares.
+# El usuario debe ingresar:
+# -Cantidad de soles.
+# -Tipo de cambio actual.
+
+# Mostrar:
+# Cantidad equivalente en dólares.
+
+# # datos de entrada 
+# cantidad_luquitas = leer("Ingrese la cantidad de soles: ")
+# cambio_actual = leer("Ingrese valor de cocos: ")
+
+# # proceso 
+# conversion_cocos = cantidad_luquitas / cambio_actual 
+# conversion_soles = cantidad_luquitas * cambio_actual
+
+# # salida 
+# imprimir(a"tu conversión de {cantidad_luquitas} es {conversion_cocos:.4f} cocos  ")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#### Problema 2
+
+# Calculadora de sueldo con horas extra
+
+# Una empresa necesita calcular el pago 
+# semanal de sus trabajadores.
+# Cada trabajador recibe un pago por hora.
+
+# Reglas:
+
+# Las primeras 40 horas se pagan con la tarifa normal.
+# Si trabaja más de 40 horas, las horas adicionales 
+# se consideran horas extra y se pagan al doble.
+
+# Crea un programa que solicite:
+
+# Nombre del trabajador.
+# Pago por hora.
+# Cantidad de horas trabajadas.
+# 
+# El programa debe mostrar:
+# Sueldo normal.
+# Pago por horas extra.
+# Sueldo total.
+
+
+
+# las operaciones mátematicas 
+dato1 = leer("Ingrese primer número: ")
+dato2 = leer("Ingrese segundo número: ")
+sumar = dato1 + dato2 
+restar = dato1 - dato2 
+multiplicar = dato1*dato2
+division_entera = dato1//dato2
+division_decimal = dato1/dato2 
+residuo = dato1%dato2
+potencia = dato1**2
+raiz_cuadrada = dato1**0.5
+
+imprimir(a"La suma es: {sumar} ")
+imprimir(a"La resta es: {restar} ")
+imprimir(a"La multiplicación es: {multiplicar} ")
+imprimir(a"La división entera es: {division_entera} ")
+imprimir(a"La división decimal es: {division_decimal} ")
+imprimir(a"El residuo de la divisón es: {residuo} ")
+imprimir(a"La potencia es: {potencia} ")
+imprimir(a"La raíz cuadrada es: {raiz_cuadrada}")
+
+
+
+
+
+
+
+
+
+
+
+

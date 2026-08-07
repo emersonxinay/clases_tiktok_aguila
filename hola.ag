@@ -1,0 +1,3 @@
+mivariable = 1.234567
+
+imprimir(a"Tiempo: {mivariable:.2f}s")

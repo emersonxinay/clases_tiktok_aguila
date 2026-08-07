@@ -8,7 +8,8 @@ indice = entero(tiempo_ms%3)
 imprimir(indice)
 # lo que va elegir el computador 
 computador = opciones[indice]
-usuario = leer("Ingrese piedra, papel o tijera: ")
+usuario = leer("Ingrese piedra, papel o tijera: ").minusculas()
+usuario1 = ("PIEDRA").minusculas()
 
 # validar lo que ingresa el usuario
 si usuario != "piedra" y usuario != "papel" y usuario != "tijera" {
