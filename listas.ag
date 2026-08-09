@@ -1,0 +1,94 @@
+# lenguaje Águila - 100% en español - 160s - 50dol
+# instalar aguila - node.js instalado 
+# npm install -g aguila-lang
+#  SIMULADOR DE CARRITO DE COMPRAS EN ÁGUILA 
+
+# 1. Crear el carrito con productos iniciales
+carrito = ["Laptop" , "Teclado", "Pantallas", "Cable"]
+imprimir(carrito.unir(" ,"))
+
+# agregar un nuevo producto
+carrito.agregar("usb")
+imprimir(carrito.unir(" ,"))
+
+# imprimir el penultimo producto 
+penultimo = carrito[-2]
+imprimir(penultimo)
+
+# eliminar un dato en base a su indice 
+carrito.eliminar(2)
+imprimir(carrito.unir(" ,"))
+
+# eliminar un datos especifico 
+carrito.quitar("Teclado")
+imprimir(carrito.unir(" ,"))
+
+# cuantos productos nos queda en carrito 
+cantidad = carrito.longitud()
+imprimir(cantidad)
+
+# mostrar la cantidad y los nombres de productos 
+
+imprimir(a"la cantidad de productos seleccionados: {cantidad} ")
+imprimir(a"lista de productos seleccionados: \n {carrito.unir(' , \n ')}  ")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# imprimir("--- CARRITO INICIAL ---")
+# imprimir(carrito.unir(", "))
+
+# # # 2. Consultar el último producto agregado con índice negativo [-1]
+# imprimir("Último producto agregado: " + carrito[-1])  
+# imprimir("Penúltimo producto: " + carrito[-2])          
+
+# imprimir(carrito)
+# # # 3. Reemplazar el último producto por una versión mejorada (índice negativo)
+# carrito[-1] = "Teclado Mecánico RGB"
+# imprimir("-> Teclado actualizado a versión RGB:")
+# imprimir(carrito.unir(", "))
+
+# # # 4. Agregar un nuevo producto al carrito
+# carrito.agregar("Monitor 4K OLED")
+# imprimir(carrito)
+
+# # # 5. Cancelar/Eliminar el último producto agregado usando índice negativo [-1]
+# ultimo_producto = carrito[-1]
+# carrito.eliminar(-1)
+# imprimir(carrito)
+# imprimir(" Se eliminó el último producto (" + ultimo_producto + "):")
+
+
+# # # 6. Eliminar un producto específico por su nombre (.quitar)
+# carrito.quitar("Mouse Inalámbrico")
+# imprimir("")
+# imprimir("Se quitó el Mouse Inalámbrico del carrito:")
+# imprimir(carrito.unir(", "))
+
+# # # 7. Resumen final del carrito y total de items (.longitud)
+# imprimir("==========================================")
+# imprimir("TOTAL DE PRODUCTOS A PAGAR: " + carrito.longitud())
+# imprimir("PRODUCTOS: \n " + carrito.unir(" \n "))
+# imprimir("==========================================")

@@ -1,0 +1,49 @@
+"""
+Un profesor necesita registrar las notas 
+de sus alumnos. No sabe cuántos alumnos 
+ingresará, por lo que el programa debe permitir 
+registrar alumnos uno por uno.
+
+Para terminar el registro, el profesor 
+escribirá fin como nombre.
+
+Por cada alumno, el programa debe 
+pedir su nota y determinar:
+
+Si la nota es 11 o mayor, el alumno aprueba.
+Si la nota es menor que 11, el alumno desaprueba.
+Al finalizar, debe mostrar cuántos alumnos aprobaron y cuántos desaprobaron.
+"""
+aprobados = 0
+desaprobados = 0
+nombre = leer("Nombre del alumno: ")
+
+mientras nombre !=  "fin"{
+    nota = leer("Nota: ")
+    si nota >= 11 y nota <= 20 {
+        imprimir(nombre, "aprobó")
+        aprobados = aprobados +1
+    } sino si nota >= 0 y nota < 11{
+        imprimir(nombre, "reprobó" )
+        desaprobados += 1
+    } sino {
+        imprimir("Dato inválido")
+    }
+    nombre = leer("Nombre del alumno: ")
+}
+imprimir("Registro terminado")
+imprimir(a"Aprobados: {aprobados} ")
+imprimir(a"Desaprobados: {desaprobados} ")
+
+
+
+
+
+
+
+
+
+
+
+
+

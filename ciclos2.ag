@@ -1,0 +1,15 @@
+alumnos = []
+
+nombre = leer("Nombre del alumno: ")
+
+mientras nombre != "fin" {
+    alumnos.agregar(nombre)
+    nombre = leer("Nombre del alumno: ")
+}
+imprimir("Alumnos Registrados")
+
+para alumno en alumnos {
+    imprimir(a"Bienvenido {alumno} al curso de águila - python - github")
+}
+
+imprimir("Registro terminado")
