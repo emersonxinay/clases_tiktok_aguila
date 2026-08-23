@@ -1,0 +1,15 @@
+imprimir("=== CONTROL DE ENTRADA AL CINE ===")
+
+edad = entero(leer("Ingresa tu edad:"))
+respuesta_vip = leer("¿Tienes pase VIP? (si/no):")
+es_vip = respuesta_vip == "si"
+
+si es_vip {
+    imprimir("Acceso total concedido: Pase VIP Directo.")
+} sino si edad >= 18 {
+    imprimir("Acceso concedido: Sala de Adultos.")
+} sino si edad >= 14 {
+    imprimir("Acceso concedido: Sala Juvenil.")
+} sino {
+    imprimir("Acceso denegado: Eres menor de 14 años.")
+}

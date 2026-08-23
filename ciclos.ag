@@ -1,59 +1,17 @@
-# Aprendiendo segun caso o switch case
-# instalar aguila 
-# pre requisito tener instalado node
-# https:/github.com/emersonxinay/aguila
-# canal de youtube @compilandocode
-# instalar: npm install -g aguila-lang
-
-# opcion = 0
-# mientras opcion != 4 {
-    imprimir("\n===== MENÚ =====")
-    imprimir("1. Saludar")
-    imprimir("2. Mostrar números")
-    imprimir("3. Sumar")
-    imprimir("4. Salir")
-
-    # En Águila leemos el texto y lo convertimos a entero
-    opcion = leer("Seleccione una opción: ")
-
-    si opcion == 1 {
-        imprimir("Hola, bienvenido al programa")
-    } sino si opcion == 2 {
-        para numero en rango(1, 6){
-            imprimir(numero)
-        }
-    } sino si opcion == 3 {
-        a = entero(leer("Ingrese número 1: "))
-        b = entero(leer("Ingrese número 2: "))
-        imprimir("Resultado: " + (a + b))
-    } sino si opcion == 4 {
-        imprimir("Programa finalizado")
-    } sino {
-        imprimir("opción invalida")
-    }
-
-    segun opcion {
-        caso 1: {
-            imprimir("Hola, bienvenido al programa")
-        }
-        caso 2:{
-            # En Águila, el rango es inclusivo al inicio y exclusivo al final, igual que en Python
-            para numero en rango(1, 6) {
-                imprimir(numero)
-            }
-        }
-            
-        caso 3:{
-            a = entero(leer("Ingrese número 1: "))
-            b = entero(leer("Ingrese número 2: "))
-            imprimir("Resultado: " + (a + b))
-            }
-        caso 4:{
-            imprimir("Programa finalizado")
-            }
-        defecto:{
-            imprimir("Opción incorrecta, intente de nuevo")
-            }
-    }
+# ciclos en aguila
+# para x en rango(5){
+#     imprimir(x)
 # }
 
+# con 2 parametros de rango
+# para z en rango(1, 5){
+#     imprimir(z)
+# }
+# con 3 parametros de rango
+# para t en rango(1, 7, 2){
+#     imprimir(t)
+# }
+
+para i en rango(10, 1, -1) {
+    imprimir(i)
+}

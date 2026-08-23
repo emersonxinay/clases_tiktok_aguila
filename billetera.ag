@@ -1,0 +1,40 @@
+# Simulación de Transferencias y Límite Diario
+funcion ejecutar_billetera() {
+    saldo =2000.0
+    limite_diario = 500.0
+    total_enviado_hoy = 0.0
+    activo = verdadero
+    
+    imprimir("=== BILLETERA DIGITAL ===")
+    imprimir(a"Saldo inicial: $ {saldo}")
+    imprimir(a"Límite diario: $ {limite_diario}")
+    
+    mientras activo {
+        imprimir("---------------------------")
+        monto = decimal(ingresar("Monto a transferir (0 para salir):"))
+        
+        si monto == 0 {
+            activo = falso
+            imprimir("Cerrando sesión...")
+        } sino si monto < 0 {
+            imprimir("Error: El monto no puede ser negativo.")
+        } sino si monto > saldo {
+            imprimir(a"Error: Saldo insuficiente. Tienes ${saldo}")
+        } sino si (total_enviado_hoy + monto) > limite_diario {
+            restante_limite = limite_diario - total_enviado_hoy
+            imprimir(a"Error: Supera el límite diario. Solo puedes enviar hasta ${restante_limite}")
+        } sino {
+            saldo = saldo - monto
+            total_enviado_hoy = total_enviado_hoy + monto
+            imprimir("¡Transferencia exitosa!")
+            imprimir(a"Nuevo saldo: ${saldo}")
+            imprimir(a"Enviado hoy acumulado: ${total_enviado_hoy}/${limite_diario}")
+        }
+    }
+    
+    imprimir("=== RESUMEN FINAL ===")
+    imprimir(a"Saldo restante: ${saldo}")
+    imprimir(a"Total transferido en el día: ${total_enviado_hoy}")
+}
+
+

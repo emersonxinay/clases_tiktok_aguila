@@ -1,0 +1,47 @@
+# creando funciones 
+funcion mensaje(){
+    imprimir("=== calculadora === ")
+    imprimir("1. sumar")
+    imprimir("2. restar")
+    imprimir("3. multiplicar")
+    imprimir("4. dividir ")
+    imprimir("5. dato invalido")
+}
+
+funcion leer(){
+    opciones = leer("Ingrese su opción: ")
+    dato1 = leer("Ingrese primer número: ")
+    dato2 = leer("Ingrese segundo número: ")
+}
+
+funcion sumar(a, b){
+    retornar a+b
+}
+
+funcion restar(a, b){
+    retornar a-b
+}
+funcion multiplicar(a, b){
+    retornar a*b
+}
+funcion dividir(a, b){
+    retornar a/b
+}
+funcion potencia(b, e){
+    retornar b**e
+}
+
+imprimir(sumar(5, 2))
+hola = ingresar("Ingrese su nombre: ")
+imprimir("Hola " + hola)
+hola = leer("Ingrese su nombre: ")
+imprimir(a"Hola {hola} " )
+
+
+
+
+
+
+
+
+

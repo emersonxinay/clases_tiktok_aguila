@@ -1,0 +1,4 @@
+nombre = ingresar("ingrese nombre: ")
+si nombre == "marcelo"{
+    imprimir("agacháte y conocélo")
+}

@@ -1,21 +1,35 @@
-opcion = int(input("""
-===== MENÚ =====
-1. Saludar
-2. Mostrar fecha
-3. Salir
+# aprendiendo ciclo for con la función range 
+# for x in range(100):
+#     print("bienvenido al curso de águila ")
 
-Seleccione: 
-"""))
+# con 2 parametros
+# for y in range(-4, 10):
+#     print(y)
 
-match opcion:
-    case 1:
-        print("Hola, bienvenido")
+# # range con 3 parametros
+# for t in range(5, 15, 3):
+#     print(t)
 
-    case 2:
-        print("Hoy estamos aprendiendo Python")
 
-    case 3:
-        print("Programa terminado")
 
-    case _:
-        print("Opción incorrecta")
+# Cadenas
+# for letra in "Python":
+#     print(letra)
+
+# # Tuplas y Conjuntos (sets)
+# for elemento in [{1, 2, 3}, 2]:
+#     print(elemento)
+
+usuario = {"nombre": "Ana", "rol": "Admin", "edad": 28}
+
+# Solo claves (comportamiento por defecto)
+for clave, valor in usuario.items():
+    print(clave, valor)
+
+# # Solo valores
+# for valor in usuario.values():
+#     print(valor)
+
+# # Clave y valor simultáneamente (desempaquetado de tuplas)
+# for clave, valor in usuario.items():
+#     print(f"{clave} -> {valor}")

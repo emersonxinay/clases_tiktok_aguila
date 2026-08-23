@@ -5,10 +5,10 @@ desaprobados = 0
 nombre = input("Nombre del alumno: ")
 while nombre != "fin":
     nota = float(input("Nota: "))
-    if nota >= 11 and nota <= 20:
+    if 11 <= nota <= 20:
         print(nombre, "aprobó")
         aprobados += 1
-    elif nota >= 0 and nota < 11:
+    elif 0 <= nota < 11:
         print(nombre, "reprobó")
         desaprobados += 1
     else:

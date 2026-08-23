@@ -1,0 +1,24 @@
+"""Control de Acceso al Cine (Decisiones / si-sino si-sino)
+El Problema: La boletería de un cine evalúa si una 
+persona puede ingresar a una sala según su edad y si cuenta con pase VIP:
+Menor de 14 años: Entrada denegada (a menos que tenga pase VIP).
+De 14 a 17 años: Ingreso a Sala General (categoría Juvenil).
+De 18 a más: Ingreso a Sala General (categoría Adulto).
+""" 
+# resolviendo 
+# datos de entrada 
+edad = ingresar("ingrese la edad: ")
+imprimir(tipo(edad))
+si edad >= 18 y edad <=115 {
+    imprimir("Ingreso a sala general (categoría Adulto) ")
+} sino si edad >= 14 y edad <=17 {
+    imprimir("Ingreso a sala general (categoría Juvenil)")
+} sino si edad < 14 y edad >= 0 {
+    imprimir("Entrada denegada ")
+} sino {
+    imprimir("Dato invalido  ")
+}
+
+# # identificar el tipo de dato
+# imprimir(tipo(edad))
+

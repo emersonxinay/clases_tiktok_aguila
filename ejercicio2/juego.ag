@@ -1,0 +1,149 @@
+importar graficos
+importar voz
+importar tiempo
+importar azar
+importar lista
+
+# === JUEGO HÍBRIDO ACCESIBLE CON NIVELES ===
+# Las metas aumentan en cada nivel.
+
+voz.activar()
+voz.hablar("Iniciando el laberinto híbrido infinito.")
+
+ANCHO = 400
+ALTO = 400
+TAMANO = 40
+ROJO = 16711680
+VERDE = 65280
+NEGRO = 0
+
+graficos.ventana(ANCHO, ALTO, "Laberinto Híbrido - Accesible")
+graficos.actualizar()
+tiempo.dormir(0.1)
+
+nivel = 1
+jugando = verdadero
+
+mientras jugando == verdadero y graficos.abierta() {
+    
+    voz.hablar_esperar("Nivel " + nivel + ".")
+    voz.hablar("Usa las flechas para moverte y Espacio para el radar. Hay " + nivel + " objetivos en el mapa.")
+    
+    jugador_x = 0
+    jugador_y = 200
+    
+    # Arreglos para guardar las coordenadas de los objetivos múltiples
+    metas_x = []
+    metas_y = []
+    
+    # Generar 'n' objetivos aleatorios dependiendo del nivel
+    i = 0
+    mientras i < nivel {
+        col = azar.entero(1, 9) 
+        fila = azar.entero(0, 9)
+        lista.agregar(metas_x, col * TAMANO)
+        lista.agregar(metas_y, fila * TAMANO)
+        i = i + 1
+    }
+    
+    nivel_completado = falso
+    
+    mientras nivel_completado == falso y graficos.abierta() {
+        graficos.limpiar(NEGRO)
+        
+        # 1. Dibujar todas las metas restantes
+        i = 0
+        l_metas = lista.longitud(metas_x)
+        mientras i < l_metas {
+            graficos.rectangulo(metas_x[i], metas_y[i], TAMANO, TAMANO, VERDE, verdadero)
+            i = i + 1
+        }
+        
+        # 2. Dibujar al jugador
+        graficos.rectangulo(jugador_x, jugador_y, TAMANO, TAMANO, ROJO, verdadero)
+        
+        # 3. Textos para videntes
+        graficos.texto(10, 10, "Nivel: " + nivel + " | Faltan: " + l_metas, VERDE)
+        graficos.actualizar()
+
+        movimiento = falso
+
+        # --- Controles ---
+        si graficos.tecla("Derecha") { jugador_x = jugador_x + TAMANO; movimiento = verdadero; voz.hablar("Derecha") }
+        si graficos.tecla("Izquierda") { jugador_x = jugador_x - TAMANO; movimiento = verdadero; voz.hablar("Izquierda") }
+        si graficos.tecla("Arriba") { jugador_y = jugador_y - TAMANO; movimiento = verdadero; voz.hablar("Arriba") }
+        si graficos.tecla("Abajo") { jugador_y = jugador_y + TAMANO; movimiento = verdadero; voz.hablar("Abajo") }
+        
+        # --- Radar ---
+        si graficos.tecla("Espacio") {
+            movimiento = verdadero
+            l_metas = lista.longitud(metas_x)
+            si l_metas > 0 {
+                # Guiamos hacia el primer objetivo de la lista
+                meta_x = metas_x[0]
+                meta_y = metas_y[0]
+                radar = "Faltan " + l_metas + " objetivos. El más cercano está "
+                
+                si meta_x > jugador_x { radar = radar + "a tu derecha " }
+                si meta_x < jugador_x { radar = radar + "a tu izquierda " }
+                
+                si meta_y > jugador_y { 
+                    si meta_x != jugador_x { radar = radar + "y " }
+                    radar = radar + "abajo." 
+                }
+                si meta_y < jugador_y { 
+                    si meta_x != jugador_x { radar = radar + "y " }
+                    radar = radar + "arriba." 
+                }
+                
+                voz.hablar(radar)
+            }
+        }
+
+        # Límites de la pantalla
+        si jugador_x < 0 { jugador_x = 0 }
+        si jugador_x >= ANCHO { jugador_x = ANCHO - TAMANO }
+        si jugador_y < 0 { jugador_y = 0 }
+        si jugador_y >= ALTO { jugador_y = ALTO - TAMANO }
+
+        # --- Colisiones con Objetivos ---
+        i = 0
+        l_metas = lista.longitud(metas_x)
+        mientras i < l_metas {
+            si jugador_x == metas_x[i] y jugador_y == metas_y[i] {
+                lista.eliminar(metas_x, i)
+                lista.eliminar(metas_y, i)
+                
+                quedan = l_metas - 1
+                si quedan > 0 {
+                    voz.hablar_esperar("¡Bien! Te falta " + quedan)
+                }
+                romper # Rompemos el bucle interno para evitar errores al modificar la lista
+            }
+            i = i + 1
+        }
+        
+        # Si ya no quedan elementos en la lista, ganamos el nivel
+        si lista.longitud(metas_x) == 0 {
+            nivel_completado = verdadero
+        }
+
+        # Frenos de motor
+        tiempo.dormir(0.05)
+        si movimiento == verdadero {
+            tiempo.dormir(0.25)
+        }
+    }
+    
+    # Lógica al pasar de nivel o salir
+    si nivel_completado == verdadero {
+        voz.hablar_esperar("¡Felicidades! Has completado el nivel " + nivel + ".")
+        nivel = nivel + 1
+        tiempo.dormir(0.5)
+    } sino {
+        # Si se rompió porque el jugador cerró la ventana con el mouse/Escape
+        jugando = falso
+    }
+}
+
+voz.hablar("Juego terminado. ¡Gracias por jugar!")

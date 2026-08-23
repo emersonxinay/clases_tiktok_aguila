@@ -1,0 +1,56 @@
+# cuenta regresiva 
+# nombre = texto(ingresar("Nombre: "))
+# nombre = "emerson"
+# contar_texto = longitud(nombre)
+# # imprimir(contar_texto)
+
+# para j en rango(1, contar_texto+1){
+#     imprimir(nombre[:j])
+# }
+
+
+# parametros con rangos 
+
+# con 1 parametro de rango
+para x en rango(5){
+    imprimir(x)
+}
+
+# u = 0
+# mientras u < 5 {
+#     imprimir(u)
+#     u = u + 1
+# }
+
+# # con 2 parametros de rango
+# para r en rango(3, 8){
+#     imprimir(r)
+# }
+# h = 3
+# mientras h < 8{
+#     imprimir(h)
+#     h += 1
+# }
+
+# # +51 974361728
+
+# # con 3 parametros de rango 
+# para b en rango(3, 8, 2){
+#     imprimir(b)
+# }
+
+# k = 3
+# mientras k < 8{
+#     imprimir(k)
+#     k +=2
+# }
+
+
+
+
+
+
+
+
+
+

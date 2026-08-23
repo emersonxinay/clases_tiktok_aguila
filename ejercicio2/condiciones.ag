@@ -1,0 +1,49 @@
+# lenguaje aguila - 100% en español 
+# programando nuestra 
+# calculadora miníma 
+# con condicionales 
+
+imprimir("=== calculadora === ")
+imprimir("1. sumar")
+imprimir("2. restar")
+imprimir("3. multiplicar")
+imprimir("4. dividir ")
+imprimir("5. dato invalido")
+opciones = leer("Ingrese su opción: ")
+dato1 = leer("Ingrese primer número: ")
+dato2 = leer("Ingrese segundo número: ")
+
+si opciones == 1 {
+    sumar = dato1 + dato2 
+    imprimir(a" la suma es: {sumar}")
+} sino si opciones == 2 {
+    restar = dato1 - dato2
+    imprimir(a" la resta es: {restar}  ")
+} sino si opciones == 3 {
+    multiplicar = dato1 * dato2
+    imprimir(a" la multiplicación es: {multiplicar} ")
+} sino si opciones == 4 {
+    # dato3 = leer("Ingrese tercer número: ")
+    dividir = dato1/dato2
+    imprimir(a" la división es: {dividir} ")
+} sino {
+    imprimir(a"Datos invalidos")
+}
+funcion saludar(){
+    retornar "Hola desde Tiktok"
+}
+funcion despedida(){
+    imprimir("Hasta mañana")
+}
+imprimir(saludar())
+
+despedida()
+
+
+
+
+
+
+
+
+

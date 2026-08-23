@@ -1,0 +1,154 @@
+# ======================================================
+# BOT OFICIAL EN ESPAÑOL DE PRUEBA - ÁGUILA LAB
+# ======================================================
+
+importar env
+importar telegram
+
+# 1. Menú Principal
+funcion inicio(texto, chat_id, bot) {
+    mensaje = "🦅 *¡Hola! Bienvenido al Bot Oficial de Águila Lab.*\n\n" +
+              "Estás a un paso de matricularte en el *Curso Intensivo: De Cero a Python y GitHub*.\n\n" +
+              "💰 *Inversión:* S/ 160.00 PEN (o $50 USD internacionales)\n\n" +
+              "Selecciona una opción o escribe una palabra clave:"
+
+    botones = [
+        [
+            {"text": "📱 Pagar con Yape / Plin (S/ 160)", "callback_data": "pago_yape_plin"},
+            {"text": "🌎 Pago Internacional ($50 USD)", "callback_data": "pago_internacional"}
+        ],
+        [
+            {"text": "📖 Ver Temario Completo", "callback_data": "ver_temario"},
+            {"text": "📲 Hablar por WhatsApp (+51 974361728)", "url": "https://wa.me/51974361728?text=Hola%20Emerson,%20tengo%20una%20consulta%20sobre%20el%20curso"}
+        ]
+    ]
+
+    bot.responder_con_botones_en_linea(chat_id, mensaje, botones)
+}
+
+# 2. Pago Yape / Plin
+funcion mostrar_pago_yape_plin(texto, chat_id, bot) {
+    mensaje = "📱 *INSTRUCCIONES DE PAGO (YAPE / PLIN)*\n\n" +
+              "Monto a transferir: *S/ 160.00 PEN*\n\n" +
+              "📲 *Número Yape/Plin:* `974361728`\n" +
+              "👤 *Titular:* Emerson Espinoza\n\n" +
+              "━━━━━━━━━━━━━━━━━━━━━━\n" +
+              "⚠️ *PASO FINAL OBLIGATORIO:*\n" +
+              "Una vez realizado el Yape o Plin, *envía el pantallazo (captura) de tu pago* a nuestro WhatsApp de confirmación:\n\n" +
+              "👉 *WhatsApp:* +51 974361728\n" +
+              "Te activaremos el acceso e inscripción al instante."
+
+    botones = [
+        [
+            {"text": "📲 Enviar Pantallazo por WhatsApp", "url": "https://wa.me/51974361728?text=Hola%20Emerson,%20aquí%20te%20envío%20el%20pantallazo%20de%20mi%20pago%20para%20el%20curso"}
+        ],
+        [
+            {"text": "⬅️ Volver al Menú Principal", "callback_data": "iniciar"}
+        ]
+    ]
+
+    bot.responder_con_botones_en_linea(chat_id, mensaje, botones)
+}
+
+# 3. Pago Internacional
+funcion mostrar_pago_internacional(texto, chat_id, bot) {
+    mensaje = "🌎 *INSTRUCCIONES DE PAGO INTERNACIONAL*\n\n" +
+              "Monto: *$50.00 USD*\n\n" +
+              "🏦 *Métodos Disponibles:*\n" +
+              "• Western Union (Giro a nombre de Emerson Espinoza, Perú)\n" +
+              "• Tarjeta de Débito/Crédito en nuestra Web oficial\n\n" +
+              "━━━━━━━━━━━━━━━━━━━━━━\n" +
+              "⚠️ *PASO FINAL OBLIGATORIO:*\n" +
+              "Envía la foto o captura del comprobante al WhatsApp:\n\n" +
+              "👉 *WhatsApp:* +51 974361728"
+
+    botones = [
+        [
+            {"text": "💳 Pagar con Tarjeta en la Web", "url": "https://aguilab.compilandocode.com/bootcamps"},
+            {"text": "📲 Coordinar Giro por WhatsApp", "url": "https://wa.me/51974361728?text=Hola%20Emerson,%20quiero%20hacer%20un%20giro%20internacional%20para%20el%20curso"}
+        ],
+        [
+            {"text": "⬅️ Volver al Menú Principal", "callback_data": "iniciar"}
+        ]
+    ]
+
+    bot.responder_con_botones_en_linea(chat_id, mensaje, botones)
+}
+
+# 4. Temario
+funcion mostrar_temario(texto, chat_id, bot) {
+    mensaje = "📖 *TEMARIO DEL CURSO INTENSIVO (8 CLASES):*\n\n" +
+              "1️⃣ *Clase 1:* Configuración de Águila y Entorno VS Code\n" +
+              "2️⃣ *Clase 2:* Variables y Entradas Dinámicas con `leer()`\n" +
+              "3️⃣ *Clase 3:* Estructuras Condicionales (`si/sino`)\n" +
+              "4️⃣ *Clase 4:* Bucles (`mientras`, `para`) y Arreglos\n" +
+              "5️⃣ *Clase 5:* Transición de Sintaxis Águila a Python\n" +
+              "6️⃣ *Clase 6:* Estructuras Avanzadas en Python (Funciones)\n" +
+              "7️⃣ *Clase 7:* Control de Versiones con Git\n" +
+              "8️⃣ *Clase 8:* Despliegue de Portafolio Final en GitHub\n\n" +
+              "¿Listo para inscribirte?"
+
+    botones = [
+        [
+            {"text": "📱 Pagar S/ 160 por Yape / Plin", "callback_data": "pago_yape_plin"}
+        ],
+        [
+            {"text": "⬅️ Volver al Menú Principal", "callback_data": "iniciar"}
+        ]
+    ]
+
+    bot.responder_con_botones_en_linea(chat_id, mensaje, botones)
+}
+
+# 5. Manejador de respuestas no reconocidas (Wildcard '*')
+funcion comando_desconocido(texto, chat_id, bot) {
+    mensaje = "⚠️ *Comando o mensaje no reconocido:* \"" + texto + "\"\n\n" +
+              "Para navegar en el bot, por favor escribe la palabra *iniciar* o *menu*.\n\n" +
+              "También puedes usar los siguientes botones directos:"
+
+    botones = [
+        [
+            {"text": "🚀 Abrir Menú Principal", "callback_data": "iniciar"},
+            {"text": "📱 Ver Datos de Yape / Plin", "callback_data": "pago_yape_plin"}
+        ],
+        [
+            {"text": "💬 Hablar con un Asesor", "url": "https://wa.me/51974361728?text=Hola%20Emerson,%20tengo%20una%20consulta"}
+        ]
+    ]
+
+    bot.responder_con_botones_en_linea(chat_id, mensaje, botones)
+}
+
+# 6. Configuración de comandos en español
+mi_bot = nuevo telegram.MotorBot()
+
+mi_bot.al_recibir("iniciar", inicio)
+mi_bot.al_recibir("/iniciar", inicio)
+mi_bot.al_recibir("start", inicio)
+mi_bot.al_recibir("/start", inicio)
+mi_bot.al_recibir("comenzar", inicio)
+mi_bot.al_recibir("hola", inicio)
+mi_bot.al_recibir("menu", inicio)
+mi_bot.al_recibir("/menu", inicio)
+mi_bot.al_recibir("ayuda", inicio)
+
+mi_bot.al_recibir("pago", mostrar_pago_yape_plin)
+mi_bot.al_recibir("yape", mostrar_pago_yape_plin)
+mi_bot.al_recibir("plin", mostrar_pago_yape_plin)
+mi_bot.al_recibir("curso", mostrar_temario)
+
+mi_bot.al_recibir("pago_yape_plin", mostrar_pago_yape_plin)
+mi_bot.al_recibir("pago_internacional", mostrar_pago_internacional)
+mi_bot.al_recibir("ver_temario", mostrar_temario)
+
+# Catch-all para cualquier mensaje no reconocido
+mi_bot.al_recibir("*", comando_desconocido)
+
+# 7. Lectura de Token y Arranque
+gestor_env = nuevo env.GestorEnv()
+gestor_env.configurar(".env")
+
+token = gestor_env.obtener("TELEGRAM_TOKEN")
+imprimir("🚀 Bot de Águila de prueba arrancando...")
+
+mi_bot.arrancar(token)
